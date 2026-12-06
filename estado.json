@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "66c1d2189b61fe5db6c1dedcb94c13a0a9912d11",
-    "data": "2026-12-06T20:18:33-03:00",
+    "sha": "9558300547635e2f0eb07a1f894454379d2cf44b",
+    "data": "2026-12-06T20:42:46-03:00",
     "versao": "1.0.0"
   },
   "commits": [
@@ -77,6 +77,11 @@
       "sha": "66c1d2189b61fe5db6c1dedcb94c13a0a9912d11",
       "data": "2026-12-06T20:18:33-03:00",
       "mensagem": "Central Agêntica MPV: app do iPhone (telas de abertura, abas embaixo, tela sem conexão com a conversa guardada por 15 min, avisos no formato da Apple e desligamento de emergência do service worker)"
+    },
+    {
+      "sha": "9558300547635e2f0eb07a1f894454379d2cf44b",
+      "data": "2026-12-06T20:42:46-03:00",
+      "mensagem": "Central Agêntica MPV: cross-spawn 7.1.2 (boletim GHSA-ghv9-86vm-4v8m; só ferramenta de desenvolvimento, a falha é do Windows)"
     }
   ]
 }
