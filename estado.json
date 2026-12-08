@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "9558300547635e2f0eb07a1f894454379d2cf44b",
-    "data": "2026-12-06T20:42:46-03:00",
+    "sha": "c62c86acd32a4b6cfdada84ce4b67e7b5f68d605",
+    "data": "2026-12-08T13:07:54-03:00",
     "versao": "1.0.0"
   },
   "commits": [
@@ -82,6 +82,11 @@
       "sha": "9558300547635e2f0eb07a1f894454379d2cf44b",
       "data": "2026-12-06T20:42:46-03:00",
       "mensagem": "Central Agêntica MPV: cross-spawn 7.1.2 (boletim GHSA-ghv9-86vm-4v8m; só ferramenta de desenvolvimento, a falha é do Windows)"
+    },
+    {
+      "sha": "c62c86acd32a4b6cfdada84ce4b67e7b5f68d605",
+      "data": "2026-12-08T13:07:54-03:00",
+      "mensagem": "Central Agêntica MPV: comando ybcentral plugins (instalar, atualizar, status e chave dos plugins mpv-vendas e mpv-vox nos agentes Claude)"
     }
   ]
 }
