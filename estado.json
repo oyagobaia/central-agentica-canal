@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "c62c86acd32a4b6cfdada84ce4b67e7b5f68d605",
-    "data": "2026-12-08T13:07:54-03:00",
+    "sha": "adf8ed46b8696e41ffa52941e9e5e87754d0f53a",
+    "data": "2026-12-08T20:59:31-03:00",
     "versao": "1.0.0"
   },
   "commits": [
@@ -87,6 +87,11 @@
       "sha": "c62c86acd32a4b6cfdada84ce4b67e7b5f68d605",
       "data": "2026-12-08T13:07:54-03:00",
       "mensagem": "Central Agêntica MPV: comando ybcentral plugins (instalar, atualizar, status e chave dos plugins mpv-vendas e mpv-vox nos agentes Claude)"
+    },
+    {
+      "sha": "adf8ed46b8696e41ffa52941e9e5e87754d0f53a",
+      "data": "2026-12-08T20:59:31-03:00",
+      "mensagem": "Central Agêntica MPV: porteiro de dados nega por padrão (fonte sem lista de campos não entrega campo, papel sem teto é negado) e porta do SSH só pela Tailscale quando ela está de pé"
     }
   ]
 }
