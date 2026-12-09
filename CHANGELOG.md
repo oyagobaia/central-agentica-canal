@@ -9,6 +9,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Mais de um dono e foto do agente para o colaborador.** A Central passa a aceitar mais de um dono, cada um
+com usuário, senha e Face ID próprios e todos com os mesmos poderes (`sudo ybcentral dono criar <usuario> --nome "Nome"`).
+Com mais de um dono, o agente fica sabendo quem escreveu cada mensagem. A foto escolhida na criação do agente agora
+aparece também para os colaboradores, e uma foto por endereço cadastrada depois passa a valer no lugar dela.
+
+### Como atualizar (mais de um dono)
+
+Nada muda para quem tem um dono só. Se você criar outro dono, rode `sudo ybcentral agente identidade <agente>` para cada
+agente, para ele receber a instrução nova sobre quem escreveu a mensagem. O comando não mexe no `CLAUDE.md`, no
+`AGENT.md` nem na memória que você personalizou.
+
 **Áudio no chat e aviso de agente reiniciando.** O microfone da conversa passa a mandar o próprio áudio: a gravação
 fica na pasta do agente (`uploads/`), toca no balão e a transcrição vai junto, marcada como `[áudio transcrito]`.
 Quando o agente está reiniciando, a mensagem espera e a tela mostra "reiniciando, já entrego" no lugar do erro técnico.

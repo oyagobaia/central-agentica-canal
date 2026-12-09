@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "2a3c4bf8461cc79c0b853c4d3ed743a5cd00fce7",
-    "data": "2026-12-09T16:42:01-03:00",
+    "sha": "93ba891db1170a62364b49ab03b665e5f2ecf9f1",
+    "data": "2026-12-09T19:16:21-03:00",
     "versao": "1.0.0"
   },
   "commits": [
@@ -102,6 +102,11 @@
       "sha": "2a3c4bf8461cc79c0b853c4d3ed743a5cd00fce7",
       "data": "2026-12-09T16:42:01-03:00",
       "mensagem": "Central Agêntica MPV: a Tela do agente para de cair a cada minuto, criação de agente com entrevista, PERSONALITY.md e memória inicial, e nota de atualização do áudio no chat"
+    },
+    {
+      "sha": "93ba891db1170a62364b49ab03b665e5f2ecf9f1",
+      "data": "2026-12-09T19:16:21-03:00",
+      "mensagem": "Central Agêntica MPV: mais de um dono com login, senha e Face ID próprios (ybcentral dono), o agente sabe qual dono escreveu, e a foto do agente aparece para o colaborador"
     }
   ]
 }
