@@ -9,6 +9,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Áudio no chat e aviso de agente reiniciando.** O microfone da conversa passa a mandar o próprio áudio: a gravação
+fica na pasta do agente (`uploads/`), toca no balão e a transcrição vai junto, marcada como `[áudio transcrito]`.
+Quando o agente está reiniciando, a mensagem espera e a tela mostra "reiniciando, já entrego" no lugar do erro técnico.
+
+### Como atualizar (áudio no chat)
+
+Nesta versão há uma instrução nova para o seu agente entender o anexo de áudio que chega junto da transcrição. Ela
+fica na parte que a própria Central mantém, e a atualização não regrava essa parte sozinha. Rode
+`sudo ybcentral agente identidade <agente>` para cada agente. O comando não mexe no `CLAUDE.md`, no `AGENT.md` nem na
+memória que você personalizou.
+
 **Correção: card que nascia parado e agente que caía sozinho.** O serviço do runner, dentro do container, não tinha teto
 de tarefas próprio, e o systemd aplicava 15% do limite de processos que o container tinha no boot (153 com o limite
 antigo de 1024; subir o limite do container depois não mudava esse número). Ali dentro rodam o Claude principal, um

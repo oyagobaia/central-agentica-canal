@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "f3e151f08af9d2851c9007ecdcce03b0358be8fa",
-    "data": "2026-12-09T16:15:07-03:00",
+    "sha": "2a3c4bf8461cc79c0b853c4d3ed743a5cd00fce7",
+    "data": "2026-12-09T16:42:01-03:00",
     "versao": "1.0.0"
   },
   "commits": [
@@ -97,6 +97,11 @@
       "sha": "f3e151f08af9d2851c9007ecdcce03b0358be8fa",
       "data": "2026-12-09T16:15:07-03:00",
       "mensagem": "Central Agêntica MPV: áudio de verdade no chat (a gravação vai para a pasta do agente, toca no balão e a transcrição da Groq vai junto), aviso de agente reiniciando no lugar do ECONNREFUSED e arrastar arquivo em qualquer ponto da tela"
+    },
+    {
+      "sha": "2a3c4bf8461cc79c0b853c4d3ed743a5cd00fce7",
+      "data": "2026-12-09T16:42:01-03:00",
+      "mensagem": "Central Agêntica MPV: a Tela do agente para de cair a cada minuto, criação de agente com entrevista, PERSONALITY.md e memória inicial, e nota de atualização do áudio no chat"
     }
   ]
 }
