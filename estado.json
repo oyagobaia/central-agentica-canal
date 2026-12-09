@@ -3,9 +3,9 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "93ba891db1170a62364b49ab03b665e5f2ecf9f1",
-    "data": "2026-12-09T19:16:21-03:00",
-    "versao": "1.0.0"
+    "sha": "7331e3199103541169c34803ce8c4511120ff455",
+    "data": "2026-12-09T19:48:53-03:00",
+    "versao": "1.1.0"
   },
   "commits": [
     {
@@ -107,6 +107,11 @@
       "sha": "93ba891db1170a62364b49ab03b665e5f2ecf9f1",
       "data": "2026-12-09T19:16:21-03:00",
       "mensagem": "Central Agêntica MPV: mais de um dono com login, senha e Face ID próprios (ybcentral dono), o agente sabe qual dono escreveu, e a foto do agente aparece para o colaborador"
+    },
+    {
+      "sha": "7331e3199103541169c34803ce8c4511120ff455",
+      "data": "2026-12-09T19:48:53-03:00",
+      "mensagem": "Central Agêntica MPV: alcança o DG Claw 1.1.0 (2f562cb): botão Parar, fila que não perde mensagem, agente que não trava depois do /compact, render pesado sem derrubar o agente, aviso de erro de sistema ao dono, sentinela de disco e memória, travas contra banimento no WhatsApp, troca de senha do dono"
     }
   ]
 }
