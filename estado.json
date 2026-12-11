@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "ce4195c4aa8b42d564a93da8c76ce789b1089e5c",
-    "data": "2026-12-11T14:27:02-03:00",
+    "sha": "16e82ab520095c6a546ed8439a54c0b3a3c25d5a",
+    "data": "2026-12-11T19:36:21-03:00",
     "versao": "1.1.0"
   },
   "commits": [
@@ -117,6 +117,11 @@
       "sha": "ce4195c4aa8b42d564a93da8c76ce789b1089e5c",
       "data": "2026-12-11T14:27:02-03:00",
       "mensagem": "Central Agêntica MPV: configurar o agente pela conversa (foto anexada ou arrastada, voz do áudio, cor, jeito de falar no PERSONALITY.md e skill nova com checagem), sempre com prévia, sim curto do dono no chat da Central e desfazer"
+    },
+    {
+      "sha": "16e82ab520095c6a546ed8439a54c0b3a3c25d5a",
+      "data": "2026-12-11T19:36:21-03:00",
+      "mensagem": "Central Agêntica MPV: guarda da memória do agente (volta escrita que apaga mais de 25% e trava leitura acima de 200 KB sem trecho) e vigia de saúde a cada 15 minutos com aviso ao dono (disco, memória, serviços, agentes, atualização atrasada e chave do Claude perto de vencer)"
     }
   ]
 }

@@ -9,6 +9,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Guarda da memória e vigia de saúde.** O agente passa a ter uma guarda nos arquivos de memória: se uma escrita
+apagar mais de 25% de um deles (e pelo menos 3 entradas), a Central devolve a versão anterior e guarda a recusada ao
+lado. Leitura de arquivo acima de 200 KB sem dizer o trecho passa a ser recusada, para o agente não estourar a conversa.
+Uma vigia roda a cada 15 minutos e avisa você quando disco, memória, serviços, agentes ou a atualização saem do normal,
+e quando a chave do Claude está perto de vencer.
+
+### Como atualizar (guarda e vigia)
+
+O `ybcentral atualizar` já liga a vigia. A guarda vale para cada agente a partir da próxima vez que a sessão dele subir:
+rode `sudo ybcentral agente reiniciar <agente>` em cada um, ou espere o próximo reinício.
+
 **Mais de um dono e foto do agente para o colaborador.** A Central passa a aceitar mais de um dono, cada um
 com usuário, senha e Face ID próprios e todos com os mesmos poderes (`sudo ybcentral dono criar <usuario> --nome "Nome"`).
 Com mais de um dono, o agente fica sabendo quem escreveu cada mensagem. A foto escolhida na criação do agente agora
