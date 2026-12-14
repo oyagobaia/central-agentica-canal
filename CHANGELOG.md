@@ -23,7 +23,8 @@ rode `sudo ybcentral agente reiniciar <agente>` em cada um, ou espere o próximo
 **Mais de um dono e foto do agente para o colaborador.** A Central passa a aceitar mais de um dono, cada um
 com usuário, senha e Face ID próprios e todos com os mesmos poderes (`sudo ybcentral dono criar <usuario> --nome "Nome"`).
 Com mais de um dono, o agente fica sabendo quem escreveu cada mensagem. A foto escolhida na criação do agente agora
-aparece também para os colaboradores, e uma foto por endereço cadastrada depois passa a valer no lugar dela.
+aparece também para os colaboradores, e uma foto por endereço cadastrada depois passa a valer no lugar dela. Desde
+13/12/2026 cada dono extra troca a própria senha no painel, em Trocar senha, como o dono principal.
 
 ### Como atualizar (mais de um dono)
 
