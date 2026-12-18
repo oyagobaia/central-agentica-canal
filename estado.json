@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "e3cf983646cacd8fed22972d6900f80658d546dd",
-    "data": "2026-12-13T21:24:27-03:00",
+    "sha": "12cc776cfe6fc8b44063592f13fae3ac16fba5f4",
+    "data": "2026-12-18T13:37:25-03:00",
     "versao": "1.1.0"
   },
   "commits": [
@@ -127,6 +127,11 @@
       "sha": "e3cf983646cacd8fed22972d6900f80658d546dd",
       "data": "2026-12-13T21:24:27-03:00",
       "mensagem": "Central Agêntica MPV: o dono extra troca a própria senha no painel, em Trocar senha (confere a atual, troca só o hash dele sob a trava do web.env, recusa mudança por fora e derruba só as outras sessões dele); o comando ybcentral dono passa a respeitar a mesma trava"
+    },
+    {
+      "sha": "12cc776cfe6fc8b44063592f13fae3ac16fba5f4",
+      "data": "2026-12-18T13:37:25-03:00",
+      "mensagem": "Central Agêntica MPV: o instalador volta a ligar a sentinela de disco e memória (a vigia de saúde tinha trocado a chamada configurar_sentinela por um segundo configurar_suporte_limpar) e o teste da regra passa a exigir cada passo uma vez, na ordem"
     }
   ]
 }
