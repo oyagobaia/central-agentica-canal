@@ -3,9 +3,9 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "12cc776cfe6fc8b44063592f13fae3ac16fba5f4",
-    "data": "2026-12-18T13:37:25-03:00",
-    "versao": "1.1.0"
+    "sha": "44428634140b559378c7177105f743fa991131e8",
+    "data": "2026-12-20T20:13:05-03:00",
+    "versao": "1.2.2"
   },
   "commits": [
     {
@@ -132,6 +132,11 @@
       "sha": "12cc776cfe6fc8b44063592f13fae3ac16fba5f4",
       "data": "2026-12-18T13:37:25-03:00",
       "mensagem": "Central Agêntica MPV: o instalador volta a ligar a sentinela de disco e memória (a vigia de saúde tinha trocado a chamada configurar_sentinela por um segundo configurar_suporte_limpar) e o teste da regra passa a exigir cada passo uma vez, na ordem"
+    },
+    {
+      "sha": "44428634140b559378c7177105f743fa991131e8",
+      "data": "2026-12-20T20:13:05-03:00",
+      "mensagem": "Central Agêntica MPV 1.2.2: alcança o DG Claw 1.2.2 (2e5d559), vários donos pelo cadastro nativo, assinatura desligada sem chave, áudio no chat reancorado"
     }
   ]
 }

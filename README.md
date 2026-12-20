@@ -32,6 +32,8 @@ disponíveis e o Claude Code ou o Codex já logado no servidor. O instalador mos
 português e pode ser executado de novo sem estragar nada. Ao terminar, ele entrega o endereço do painel e
 um link de primeiro acesso (uso único, 30 minutos), onde você cadastra a senha no navegador.
 
+Para instalar, na própria VPS, como root:
+
 ```sh
 curl -fsSLO https://raw.githubusercontent.com/oyagobaia/central-agentica-canal/main/instalar/chave-de-leitura.sh
 less chave-de-leitura.sh            # leia antes de rodar
@@ -46,8 +48,8 @@ cd /root/ybcentral
 sudo ./install.sh --usuario admin --com-imagem
 ```
 
-O guia completo, com requisitos, etapas e o que muda na máquina, está em [INSTALL.md](INSTALL.md).
-`sudo ./install.sh --ensaio` só lista o que faria, sem mudar nada.
+Antes de instalar de verdade,
+`sudo ./install.sh --ensaio` mostra as etapas previstas.
 
 ### Instalar numa VPS que já tem nginx (ou outro proxy)
 

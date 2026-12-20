@@ -228,3 +228,5 @@ Além da porta HTTP, o Web escuta em um socket Unix local, `<YBCENTRAL_WEB_DATA>
 `<YBCENTRAL_WEB_DATA>/colaboradores.json`, com permissão 600. Só o Web grava. Se você editar o arquivo à mão, o Web relê sozinho. Se o JSON estiver quebrado, ele registra no log o caminho e o motivo, trata como "nenhum colaborador" e **não** apaga nem regrava o arquivo: convidar fica recusado até você corrigir.
 
 `<YBCENTRAL_WEB_DATA>/conta-agentes.json` (600, só o Web grava) guarda, por agente e instância, quem conectou a conta de IA atual: `{ por: "colaborador" | "dono", colaborador_id, email, em }`. Sem registro, a conta é tratada como do dono. Arquivo ilegível: o Web registra no log, trata toda conta como do dono e não o regrava.
+
+Cada dono adicional tem acesso ao Admin e a todos os agentes. O comando `ybcentral dono adicionar <email>` pede a senha individual pelo terminal. Use `ybcentral dono listar` para conferir e `ybcentral dono revogar <usuario>` para encerrar o acesso. A conta de colaborador continua vinculada a um agente.

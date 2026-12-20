@@ -1,6 +1,6 @@
 # Avisos de terceiros
 
-Este produto inclui software de DG Claw, licença MIT, Copyright (c) 2026 DG Medeiros (https://github.com/DGatoM/DG-Claw), na versão do commit 2f562cb. O texto da licença e os avisos de terceiros do DG Claw seguem abaixo, sem alteração.
+Este produto inclui software de DG Claw, licença MIT, Copyright (c) 2026 DG Medeiros (https://github.com/DGatoM/DG-Claw), na versão do commit 2e5d559. O texto da licença e os avisos de terceiros do DG Claw seguem abaixo, sem alteração.
 
 ## Licença do DG Claw
 
@@ -60,4 +60,10 @@ NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPO
 NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+noVNC (https://github.com/novnc/noVNC)
+O arquivo web/test/fixtures/novnc-1.0.0-vnc.html, usado só nos testes do Web, é uma cópia literal do
+vnc.html do noVNC 1.0.0 (pacote novnc 1:1.0.0-5 do Ubuntu), licenciado sob a BSD de 2 cláusulas.
+Copyright (C) 2012 Joel Martin, (C) 2016 Samuel Mannehed for Cendio AB e (C) 2016 Pierre Ossman
+for Cendio AB. O texto da licença está em web/test/fixtures/novnc-1.0.0-vnc.html.LICENSE.
 ```

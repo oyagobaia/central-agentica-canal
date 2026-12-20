@@ -23,9 +23,9 @@ inicial prepara esse acesso. O primeiro agente, o áudio e os canais são config
   (o instalador oficial recusa rodar sob `sudo` sem essa variável) e faça o login com `sudo -i`, seguido
   de `claude`.
 
-## Os três comandos
+## Instalar
 
-O código fica num repositório privado: cada VPS entra com a própria chave de leitura, liberada pelo MPV. Rode no terminal da própria VPS onde a Central Agêntica MPV vai funcionar:
+O código fica num repositório privado: cada VPS entra com a própria chave de leitura, liberada pelo MPV. Na própria VPS, como root:
 
 ```sh
 curl -fsSLO https://raw.githubusercontent.com/oyagobaia/central-agentica-canal/main/instalar/chave-de-leitura.sh

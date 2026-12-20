@@ -61,6 +61,8 @@ a tabela é apagada uma única vez.
 parados) e, por desenho, não existe nenhuma unidade de boot que o recarregue. Depois de reiniciar, a tabela some, os
 serviços públicos habilitados sobem sozinhos e o servidor volta a ficar exposto, mesmo com o marcador de corte ainda no disco.
 
+Os containers dos agentes não são parados pelo corte. Antes de efetivar o corte, o comando grava o indicador `/var/lib/ybcentral/sentinela/emergencia-ativa`, num caminho fixo que não depende do `ESTADO_DIR` nem do `EMERGENCIA_CONF`. Ele só é apagado quando o corte acaba (religar sem falhas, ou o desfazer de um corte que falhou no meio). Enquanto ele ou o marcador `cortado` existirem, a unidade `ybcentral-agentes.service` da Central Agêntica MPV recusa ligar qualquer agente, porque o corte de rede some no reinício e religar agentes desfaria a decisão de cortar. Isso vale só para a unidade da Central Agêntica MPV: depois de qualquer reinício, confira com `podman ps` o que está rodando de fato. Resolva o corte (`sudo ybcentral emergencia preparar` e depois cortar de novo ou religar) e então rode `sudo ybcentral agente ligar-parados`. Se o religar terminar com falhas, o indicador fica, e a mensagem diz como apagá-lo depois de conferir.
+
 O que o sistema faz com isso:
 
 - O `estado` confere o firewall efetivo: marcador `cortado` sem a tabela nft carregada aparece como **INCONSISTENTE**
