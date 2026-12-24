@@ -38,6 +38,7 @@ Mais graves primeiro.
     "pendente": true,
     "adiado_ate": null,
     "dispensado": false,
+    "voltou_por": null,
     "mostrar_modal": true
   }]
 }
@@ -51,7 +52,7 @@ Mais graves primeiro.
   Boletim comum fica no selo e na tela Segurança, sem abrir janela.
 - `publicado_em`: quando a **falha** foi publicada pela fonte oficial. `boletim_em`: quando o boletim foi preparado.
 - `mostrar_modal`: o servidor considera que o boletim ainda não foi adiado nem dispensado. Fica falso por 24
-  horas depois de `adiar`, e para sempre depois de `dispensar`. O painel não abre mais uma janela por boletim:
+  horas depois de `adiar`, e depois de `dispensar` até surgir fato novo muito urgente. O painel não abre mais uma janela por boletim:
   o aviso único conta todo boletim pendente e **não dispensado** (adiado ou não), e o selo fica visível
   enquanto houver algum. Quem reabre o aviso é a regra do painel (ponto novo, gravidade pior ou 24 horas).
 - `erro`: `{quando, motivo}` quando a última checagem falhou; a lista é a da última checagem que deu certo.
@@ -72,7 +73,9 @@ contando no aviso único. Sem corpo.
 
 ## POST /api/v1/seguranca/boletins/<id>/dispensar
 
-Esconde o aviso de vez. Vale para duas ações:
+Esconde o aviso de vez, mesmo que ele suma da lista e volte. Ele só reaparece com fato novo muito urgente: virou
+emergência, a gravidade subiu para `CRITICAL` ou saiu a correção de uma falha `CRITICAL`. Aí `dispensado` volta a
+`false` e `voltou_por` traz o motivo em texto (nos outros casos, `null`). Vale para duas ações:
 
 - `aguardar` (não há nada a fazer além de acompanhar): sem corpo.
 - `atualizar-sistema`: depois que a atualização dos pacotes do servidor foi aplicada (pelo dono ou pelo Admin), envie o

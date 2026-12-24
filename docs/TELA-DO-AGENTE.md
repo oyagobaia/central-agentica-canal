@@ -119,6 +119,26 @@ Caps Lock do seu teclado continua valendo. O noVNC também reconecta sozinho, co
 quando o x11vnc reinicia depois de uma troca de senha. Se uma tecla ainda sair errada no seu teclado,
 avise: o ajuste seguinte é fixar o layout com `setxkbmap br` na unidade da tela virtual.
 
+## Colar
+
+O dono copia no computador dele e cola na Tela com Ctrl+V (Windows e Linux) ou Command+V (Mac). Se o navegador não
+entregar o texto, o botão **Colar na Tela** abre um campo comum que faz o mesmo.
+
+- **Como funciona.** O noVNC cancela toda tecla que recebe, então a colagem do navegador nunca acontecia, e no Mac ele
+  troca o Command por Alt. O `panel/public/js/tela.js` pega o atalho antes dele, deixa o navegador colar num campo
+  invisível e digita o texto na Tela pelas mesmas teclas do noVNC. Nenhuma permissão do navegador é pedida.
+- **Sigilo.** O texto pode ser senha. Ele passa só pela memória do navegador e pela conexão da Tela: não vai para as
+  rotas do painel, para log nem para arquivo, e não entra na área de transferência do agente.
+  O x11vnc escreve no registro as letras que faltam no teclado do Linux (acentos, por exemplo), e por isso a saída da
+  unidade `ybcentral-tela-vnc.service` é descartada. Para investigar um defeito dela, rode o comando da unidade à mão.
+- **Destino.** O painel não sabe qual campo está ativo dentro da Tela: quem confere o cursor é a pessoa. Se a Tela
+  reconectar com o campo de colar aberto, nada é digitado até ela clicar de novo.
+- **Quebra de linha** no meio pede confirmação, porque num formulário pode enviar a página, e vira Shift+Enter. As do
+  fim são tiradas.
+- **Limites.** Até 5.000 letras por vez, sem emoji, imagem nem arquivo, e uma célula de planilha por vez.
+- **Copiar dentro da Tela** continua com Ctrl+C. O Ctrl+V seguinte cola o que foi copiado ali, enquanto o dono não sair
+  da Tela. Copiar da Tela para o computador não é automático.
+
 ## Não aparece a Tela? Confira assim
 
 A aba Tela já mostra a conferência (caixa "Situação" e, embaixo, o que fazer). Do servidor, a mesma

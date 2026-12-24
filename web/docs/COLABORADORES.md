@@ -62,6 +62,20 @@ Sem configurar nada, o convite sai pelo texto da tela e você manda por WhatsApp
 | `YBCENTRAL_SMTP_SENHA` | A senha desse login. |
 | `YBCENTRAL_SMTP_REMETENTE` | De quem o e-mail parece vir, por exemplo `Central Agêntica MPV <voce@exemplo.com>`. |
 
+As mesmas linhas servem para **Esqueci minha senha** e **Esqueci meu usuário**, na tela de entrada.
+
+Prefira um serviço de envio com uma chave só para esta instalação, que apenas envie. Se o servidor for invadido, você
+apaga essa chave e nenhuma caixa de e-mail fica exposta. Exemplo com o Resend (a chave é criada no site dele, com a
+permissão de só enviar, presa ao seu domínio):
+
+```
+YBCENTRAL_SMTP_HOST=smtp.resend.com
+YBCENTRAL_SMTP_PORTA=587
+YBCENTRAL_SMTP_USUARIO=resend
+YBCENTRAL_SMTP_SENHA=a-chave-desta-instalacao
+YBCENTRAL_SMTP_REMETENTE=Central Agêntica MPV <acesso@seudominio.com.br>
+```
+
 Exemplo com uma conta do Gmail, que exige uma **senha de app** (ative a verificação em duas etapas na conta Google e crie a senha de app em "Segurança"):
 
 ```

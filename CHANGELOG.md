@@ -9,6 +9,33 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Colar na Tela do agente com Ctrl+V e Command+V.** Você copia no seu computador e cola direto no navegador do agente, com
+@, acentos, maiúsculas e símbolos no lugar. Se o seu navegador não deixar, o botão **Colar na Tela** abre um campo que faz o
+mesmo. O texto pode ser uma senha, então ele vai direto para a Tela: não passa pela conversa, não vai para registro e não
+fica guardado no agente.
+
+### Como atualizar (colar na Tela)
+
+O `ybcentral atualizar` já traz a mudança. Depois recarregue a página do painel, para o seu navegador pegar o arquivo novo.
+
+**Esqueci minha senha e Esqueci meu usuário.** A tela de entrada ganha dois botões. Quem esqueceu a senha recebe por e-mail
+um link que vale 30 minutos e uma vez só, para criar outra; quem esqueceu o usuário recebe o usuário. Serve para o dono
+principal, os outros donos e os colaboradores. A senha nunca vai por e-mail, as outras sessões caem quando ela muda e a
+pessoa recebe um aviso.
+
+### Como atualizar (recuperar acesso)
+
+O `ybcentral atualizar` já traz os botões, e nada do que você configurou muda. Para eles mandarem e-mail, faltam dois passos
+seus, uma vez só:
+
+1. Configure o envio de e-mail no `/etc/ybcentral/web.env`, com uma chave de envio só desta instalação (o passo a passo está
+   em `web/docs/COLABORADORES.md`, parte "E-mail"), e reinicie o painel. Quem já manda convite por e-mail pode pular.
+2. Entre no painel com a conta principal, abra **Trocar senha** e toque em **Cadastrar e-mail de recuperação**. O painel
+   pede a sua senha atual e um código que chega no e-mail, para ninguém cadastrar outro endereço no seu lugar.
+
+Enquanto isso não for feito, a tela orienta a falar com o suporte, e o link do comando `sudo ybcentral primeiro-acesso`
+continua funcionando.
+
 **Guarda da memória e vigia de saúde.** O agente passa a ter uma guarda nos arquivos de memória: se uma escrita
 apagar mais de 25% de um deles (e pelo menos 3 entradas), a Central devolve a versão anterior e guarda a recusada ao
 lado. Leitura de arquivo acima de 200 KB sem dizer o trecho passa a ser recusada, para o agente não estourar a conversa.

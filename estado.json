@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "719a136f00eabe5de2bdf6b865a40a012b025bd4",
-    "data": "2026-12-20T22:24:49-03:00",
+    "sha": "dc4dc0843d05eb06185495fa2cbc325eba5ec3f1",
+    "data": "2026-12-24T12:31:20-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -142,6 +142,11 @@
       "sha": "719a136f00eabe5de2bdf6b865a40a012b025bd4",
       "data": "2026-12-20T22:24:49-03:00",
       "mensagem": "Central Agêntica MPV 1.2.2: contraste do sucesso no tema escuro (#718cd6, 4,79:1) e testes de marca alinhados à marca (lista de emojis, azul da conversa, slogan padrão)"
+    },
+    {
+      "sha": "dc4dc0843d05eb06185495fa2cbc325eba5ec3f1",
+      "data": "2026-12-24T12:31:20-03:00",
+      "mensagem": "Central Agêntica MPV: colar na Tela com Ctrl+V e Command+V, Esqueci minha senha e Dispensar definitivo"
     }
   ]
 }
