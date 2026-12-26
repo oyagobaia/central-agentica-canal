@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "dbb90a56f40e5bb6ed393f4984114436ae82096c",
-    "data": "2026-12-26T12:53:55-03:00",
+    "sha": "38f2e3ae75f778b4903bab9b632786d39400db53",
+    "data": "2026-12-26T13:40:18-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -157,6 +157,11 @@
       "sha": "dbb90a56f40e5bb6ed393f4984114436ae82096c",
       "data": "2026-12-26T12:53:55-03:00",
       "mensagem": "Central Agêntica MPV: a atualização não para mais por alarme falso ao trocar a máquina do agente"
+    },
+    {
+      "sha": "38f2e3ae75f778b4903bab9b632786d39400db53",
+      "data": "2026-12-26T13:40:18-03:00",
+      "mensagem": "Central Agêntica MPV: acentos no teclado da Tela, colar não perde mais letras depois de 18 acentos diferentes"
     }
   ]
 }

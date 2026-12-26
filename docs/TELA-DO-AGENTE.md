@@ -116,8 +116,13 @@ direto pelo noVNC. O pacote `x11-xkb-utils` está na lista de instalação da Te
 do Xvfb). O `-skip_lockkeys` faz o x11vnc ignorar Caps Lock e Num Lock vindos do aparelho: o noVNC já
 envia cada letra como maiúscula ou minúscula, e repassar também o Caps Lock trocava uma pela outra. O
 Caps Lock do seu teclado continua valendo. O noVNC também reconecta sozinho, com 2 segundos de atraso,
-quando o x11vnc reinicia depois de uma troca de senha. Se uma tecla ainda sair errada no seu teclado,
-avise: o ajuste seguinte é fixar o layout com `setxkbmap br` na unidade da tela virtual.
+quando o x11vnc reinicia depois de uma troca de senha.
+
+O x11vnc só tem 18 vagas para letra que falta no mapa, e descarta sem aviso a que não couber. Por isso o
+`extensoes/colar-na-tela/carregar-acentos.sh` põe antes dele, no teclado da tela virtual, os acentos do português e os
+sinais comuns (`acentos.xkb`). As vagas ficam para o resto. Se isso falhar, a Tela sobe do mesmo jeito, o
+painel recusa colar acento (`GET /api/tela/acentos`) e o motivo sai em `journalctl -t ybcentral-tela-acentos`.
+O Xvfb roda com `-noreset` para não perder esse teclado quando um programa sai. Não rode `setxkbmap` na Tela: ele tira esses acentos até o x11vnc reiniciar.
 
 ## Colar
 
@@ -135,7 +140,8 @@ entregar o texto, o botão **Colar na Tela** abre um campo comum que faz o mesmo
   reconectar com o campo de colar aberto, nada é digitado até ela clicar de novo.
 - **Quebra de linha** no meio pede confirmação, porque num formulário pode enviar a página, e vira Shift+Enter. As do
   fim são tiradas.
-- **Limites.** Até 5.000 letras por vez, sem emoji, imagem nem arquivo, e uma célula de planilha por vez.
+- **Limites.** Até 5.000 letras por vez, sem emoji, imagem nem arquivo, e uma célula de planilha por vez. Letra ou sinal
+  que o teclado da Tela não tem (outro alfabeto, por exemplo) é recusado com aviso, e nada é colado.
 - **Copiar dentro da Tela** continua com Ctrl+C. O Ctrl+V seguinte cola o que foi copiado ali, enquanto o dono não sair
   da Tela. Copiar da Tela para o computador não é automático.
 
