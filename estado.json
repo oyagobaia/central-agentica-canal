@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "38f2e3ae75f778b4903bab9b632786d39400db53",
-    "data": "2026-12-26T13:40:18-03:00",
+    "sha": "38a8272ea140be58bd2caedbc38b45960f90fbf3",
+    "data": "2026-12-26T14:30:08-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -162,6 +162,11 @@
       "sha": "38f2e3ae75f778b4903bab9b632786d39400db53",
       "data": "2026-12-26T13:40:18-03:00",
       "mensagem": "Central Agêntica MPV: acentos no teclado da Tela, colar não perde mais letras depois de 18 acentos diferentes"
+    },
+    {
+      "sha": "38a8272ea140be58bd2caedbc38b45960f90fbf3",
+      "data": "2026-12-26T14:30:08-03:00",
+      "mensagem": "Central Agêntica MPV: a trava do Face ID vale assim que ele é ligado, e a atualização avisa de permissão especial dada a um arquivo"
     }
   ]
 }

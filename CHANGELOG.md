@@ -9,15 +9,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
-**Colar na Tela do agente com Ctrl+V e Command+V.** Você copia no seu computador e cola direto no navegador do agente, com
-@, acentos, maiúsculas e símbolos no lugar. Se o seu navegador não deixar, o botão **Colar na Tela** abre um campo que faz o
-mesmo. O texto pode ser uma senha, então ele vai direto para a Tela: não passa pela conversa, não vai para registro e não
-fica guardado no agente. Conserta também letras acentuadas que sumiam depois de muitos acentos diferentes na mesma Tela.
-
-### Como atualizar (colar na Tela)
-
-O `ybcentral atualizar` já traz a mudança. Depois recarregue a página do painel, para o seu navegador pegar o arquivo novo.
-
 **A atualização não para mais por alarme falso.** Ela parava no meio porque achava que o agente tinha arquivos só dele, quando
 eram arquivos do próprio sistema regravados iguais. Agora ela compara o conteúdo. Se você ou o agente mudou algo de verdade
 dentro da máquina dele, ela continua parando e mostra a lista.
@@ -30,6 +21,15 @@ chamar **Quadro**, porque é onde os agentes deixam recados uns para os outros.
 ### Como atualizar (Este celular)
 
 O `ybcentral atualizar` já traz a mudança. Depois feche o app no celular e abra de novo pelo ícone.
+
+**Colar na Tela do agente com Ctrl+V e Command+V.** Você copia no seu computador e cola direto no navegador do agente, com
+@, acentos, maiúsculas e símbolos no lugar. Se o seu navegador não deixar, o botão **Colar na Tela** abre um campo que faz o
+mesmo. O texto pode ser uma senha, então ele vai direto para a Tela: não passa pela conversa, não vai para registro e não
+fica guardado no agente. Conserta também letras acentuadas que sumiam depois de muitos acentos diferentes na mesma Tela.
+
+### Como atualizar (colar na Tela)
+
+O `ybcentral atualizar` já traz a mudança. Depois recarregue a página do painel, para o seu navegador pegar o arquivo novo.
 
 **Esqueci minha senha e Esqueci meu usuário.** A tela de entrada ganha dois botões. Quem esqueceu a senha recebe por e-mail
 um link que vale 30 minutos e uma vez só, para criar outra; quem esqueceu o usuário recebe o usuário. Serve para o dono
