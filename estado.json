@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "dc4dc0843d05eb06185495fa2cbc325eba5ec3f1",
-    "data": "2026-12-24T12:31:20-03:00",
+    "sha": "3588ad8c4407f39f069c508adfc5fdb1c23a8f17",
+    "data": "2026-12-26T11:36:50-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -147,6 +147,11 @@
       "sha": "dc4dc0843d05eb06185495fa2cbc325eba5ec3f1",
       "data": "2026-12-24T12:31:20-03:00",
       "mensagem": "Central Agêntica MPV: colar na Tela com Ctrl+V e Command+V, Esqueci minha senha e Dispensar definitivo"
+    },
+    {
+      "sha": "3588ad8c4407f39f069c508adfc5fdb1c23a8f17",
+      "data": "2026-12-26T11:36:50-03:00",
+      "mensagem": "Central Agêntica MPV: faixa Este celular com notificações e Face ID em passo a passo, conserto do aviso que não chegava no iPhone e aba Avisos com o nome Quadro"
     }
   ]
 }

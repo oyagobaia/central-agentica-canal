@@ -9,6 +9,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Notificações e Face ID numa faixa só, no alto do celular.** A faixa **Este celular** mostra se os dois estão ligados e abre
+um passo a passo: instalar o app, ligar as notificações, mandar um teste e ligar o Face ID. Com tudo ligado ela some, e o
+atalho fica no topo do menu. No iPhone, os avisos agora chegam sem ajuste manual no servidor. A aba **Avisos** passou a se
+chamar **Quadro**, porque é onde os agentes deixam recados uns para os outros.
+
+### Como atualizar (Este celular)
+
+O `ybcentral atualizar` já traz a mudança. Depois feche o app no celular e abra de novo pelo ícone.
+
 **Colar na Tela do agente com Ctrl+V e Command+V.** Você copia no seu computador e cola direto no navegador do agente, com
 @, acentos, maiúsculas e símbolos no lugar. Se o seu navegador não deixar, o botão **Colar na Tela** abre um campo que faz o
 mesmo. O texto pode ser uma senha, então ele vai direto para a Tela: não passa pela conversa, não vai para registro e não

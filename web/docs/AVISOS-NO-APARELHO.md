@@ -9,8 +9,8 @@ frente pode usar (veja "Para quem constrói uma frente nova").
 - **Android e computador:** funciona no navegador (Chrome, Edge, Firefox) depois de ativar.
 - **iPhone:** só com a Central Agêntica MPV **instalada na tela de início** (iOS 16.4 ou mais novo). No
   Safari aberto como site, o botão explica isso em vez de falhar calado.
-- A inscrição só nasce de um toque do dono: é o botão **Ativar avisos neste aparelho**, no
-  menu lateral e na tela de lembretes. Cada aparelho ativa uma vez.
+- A inscrição só nasce de um toque do dono: no celular, a faixa
+  **Este celular**; no computador, o botão **Ativar avisos neste aparelho** da tela de lembretes. Cada aparelho ativa uma vez.
 
 ## Rotas
 
@@ -32,6 +32,13 @@ O endpoint da inscrição só é aceito se for `https://` num serviço de push c
 (`fcm.googleapis.com`, `updates.push.services.mozilla.com`, `*.push.apple.com`,
 `*.notify.windows.com`, `*.push.services.mozilla.com`). Outro host volta 400: assim
 ninguém usa o Web para fazer pedidos a um endereço qualquer.
+
+## O contato que vai no token
+
+Todo envio leva um contato (campo `sub` do VAPID). A Apple recusa `localhost` com 403 `BadJwtToken`. A ordem é:
+`YBCENTRAL_PUSH_SUB` no `web.env`, se for um endereço público; a origem https gravada na inscrição do aparelho;
+`YBCENTRAL_DOMINIO` do `ybcentral.env`. Sem nenhum, o aviso não sai para a Apple e o registro diz o motivo. No teste, a
+pessoa lê uma frase simples com o código `AV-403`; o detalhe fica em `journalctl -u ybcentral-web`.
 
 ## Onde fica cada coisa
 
