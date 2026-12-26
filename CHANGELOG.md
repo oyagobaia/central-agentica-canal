@@ -9,6 +9,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Sala: uma mensagem, vários agentes.** No menu, o item **Sala** abre uma conversa com 2 a 4 agentes. Você escreve uma vez,
+cada um responde com o próprio nome, eles podem pedir ajuda entre si (até 4 trocas por mensagem) e um deles resume o que
+ficou decidido e o que falta. Agente que tem colaborador responde sem ver as respostas dos outros.
+
+### Como atualizar (sala de agentes)
+
+O `ybcentral atualizar` já traz a mudança. Agente que ainda não reiniciou depois da atualização aparece na Sala como versão
+antiga e não recebe a mensagem: reinicie esse agente e toque em **Tentar de novo**.
+
 **A atualização não para mais por alarme falso.** Ela parava no meio porque achava que o agente tinha arquivos só dele, quando
 eram arquivos do próprio sistema regravados iguais. Agora ela compara o conteúdo. Se você ou o agente mudou algo de verdade
 dentro da máquina dele, ela continua parando e mostra a lista.

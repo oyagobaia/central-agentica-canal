@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "38a8272ea140be58bd2caedbc38b45960f90fbf3",
-    "data": "2026-12-26T14:30:08-03:00",
+    "sha": "6525c33ab85481786da8760bee8cebfdecf199c2",
+    "data": "2026-12-26T14:49:12-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -167,6 +167,16 @@
       "sha": "38a8272ea140be58bd2caedbc38b45960f90fbf3",
       "data": "2026-12-26T14:30:08-03:00",
       "mensagem": "Central Agêntica MPV: a trava do Face ID vale assim que ele é ligado, e a atualização avisa de permissão especial dada a um arquivo"
+    },
+    {
+      "sha": "bf1a59271a038aa5e01199196d944751a68b7e7b",
+      "data": "2026-12-26T14:47:41-03:00",
+      "mensagem": "Central Agêntica MPV: Sala de agentes, a conversa em que o dono escreve uma vez e de 2 a 4 agentes respondem"
+    },
+    {
+      "sha": "6525c33ab85481786da8760bee8cebfdecf199c2",
+      "data": "2026-12-26T14:49:12-03:00",
+      "mensagem": "Central Agêntica MPV: Sala de agentes, manual sem link para arquivo interno"
     }
   ]
 }
