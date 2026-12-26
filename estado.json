@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "3588ad8c4407f39f069c508adfc5fdb1c23a8f17",
-    "data": "2026-12-26T11:36:50-03:00",
+    "sha": "dbb90a56f40e5bb6ed393f4984114436ae82096c",
+    "data": "2026-12-26T12:53:55-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -152,6 +152,11 @@
       "sha": "3588ad8c4407f39f069c508adfc5fdb1c23a8f17",
       "data": "2026-12-26T11:36:50-03:00",
       "mensagem": "Central Agêntica MPV: faixa Este celular com notificações e Face ID em passo a passo, conserto do aviso que não chegava no iPhone e aba Avisos com o nome Quadro"
+    },
+    {
+      "sha": "dbb90a56f40e5bb6ed393f4984114436ae82096c",
+      "data": "2026-12-26T12:53:55-03:00",
+      "mensagem": "Central Agêntica MPV: a atualização não para mais por alarme falso ao trocar a máquina do agente"
     }
   ]
 }

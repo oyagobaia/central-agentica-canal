@@ -196,7 +196,8 @@ Opções que você usa só quando preciso:
    Agente que o dono deixou parado fica parado e com a imagem velha (só `--forcar` recria). Se o container
    já usa a imagem atual, nada é recriado.
    **Antes de trocar, o comando faz um inventário** do que existe só dentro do container (pacotes instalados à
-   mão, como um `tailscale`, e arquivos fora da casa). Se houver algo, ele mostra a lista, **não troca nada** e
+   mão, como um `tailscale`, e arquivos fora da casa). Arquivo regravado com o mesmo conteúdo, permissão e dono da imagem
+   (a nova ou a de origem do container) não conta, nem as cópias diárias do Debian em `/var/backups`. Se houver algo, ele mostra a lista, **não troca nada** e
    pede `--forcar`; se não conseguir conferir, também para. O inventário é uma fotografia do momento da conferência: um
    arquivo que um serviço do próprio agente crie nos segundos entre a conferência e a parada do container não entra na
    lista (limite conhecido; quem precisa de garantia total pede o backup da caixa antes). A lista do que se perdeu fica em

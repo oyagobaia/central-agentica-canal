@@ -9,6 +9,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**A atualização não para mais por alarme falso.** Ela parava no meio porque achava que o agente tinha arquivos só dele, quando
+eram arquivos do próprio sistema regravados iguais. Agora ela compara o conteúdo. Se você ou o agente mudou algo de verdade
+dentro da máquina dele, ela continua parando e mostra a lista.
+
 **Notificações e Face ID numa faixa só, no alto do celular.** A faixa **Este celular** mostra se os dois estão ligados e abre
 um passo a passo: instalar o app, ligar as notificações, mandar um teste e ligar o Face ID. Com tudo ligado ela some, e o
 atalho fica no topo do menu. No iPhone, os avisos agora chegam sem ajuste manual no servidor. A aba **Avisos** passou a se
