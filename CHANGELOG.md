@@ -9,6 +9,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**O Pulso pode falar só quando há problema.** O resumo das 13h, 19h e 23h58 chega mesmo quando está tudo certo. Para receber só quando algo falhar, mande ao agente: "grave so-problema no arquivo .ybcentral/pulso-modo da sua pasta". A escolha continua valendo depois de cada atualização. Para voltar ao resumo de sempre, peça para ele gravar `sempre` no mesmo arquivo.
+
 **Sala: uma mensagem, vários agentes.** No menu, o item **Sala** abre uma conversa com 2 a 4 agentes. Você escreve uma vez,
 cada um responde com o próprio nome, eles podem pedir ajuda entre si (até 4 trocas por mensagem) e um deles resume o que
 ficou decidido e o que falta. Agente que tem colaborador responde sem ver as respostas dos outros.
