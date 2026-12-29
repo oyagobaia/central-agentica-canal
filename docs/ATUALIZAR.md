@@ -158,21 +158,7 @@ Opções que você usa só quando preciso:
    os arquivos. Com `--forcar-local` guarda tudo em `git stash push -u -m ybcentral-atualizar-<data>` e
    avisa o nome do stash. Nunca faz `reset --hard` nem `clean`.
 2b. **Confere a assinatura** (junto com o relatório "O que muda", antes do backup, quando a instalação tem a chave): só instala a tag `vX.Y.Z` assinada pela
-   chave do projeto. Em **toda** atualização o Admin antes confere a chave no site oficial (https://cpdf.ai/ybcentral/allowed_signers):
-   1. **máquina já protegida** (existe `/etc/ybcentral/assinatura/allowed_signers`): roda o comando abaixo, que confere que cada linha da chave gravada está no arquivo do site. Com "OK", segue o fluxo de sempre sem `--chave-assinatura` e com `--exigir-assinatura` em cada chamada (se o CLI não reconhecer a opção, para com a mensagem fixa): o CLI confere a tag com a chave gravada, que continua sendo a que vale, e uma troca de chave legítima continua passando;
-      ```bash
-      ( set -o pipefail; d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT &&
-        curl -q -fsS --proto '=https' --max-time 30 https://cpdf.ai/ybcentral/allowed_signers | head -c 4097 > "$d/site" &&
-        [ -s "$d/site" ] && [ "$(wc -c < "$d/site")" -le 4096 ] &&
-        [ -f /etc/ybcentral/assinatura/allowed_signers ] && [ ! -L /etc/ybcentral/assinatura/allowed_signers ] &&
-        grep -vE '^[[:space:]]*(#|$)' /etc/ybcentral/assinatura/allowed_signers > "$d/local" && [ -s "$d/local" ] &&
-        { grep -qvxFf "$d/site" "$d/local"; [ $? -eq 1 ]; }
-      ) 2>/dev/null && echo "OK: a chave gravada está no site" || { echo "PARE: a chave gravada não está no site"; false; }
-      ```
-   2. **máquina protegida que perdeu a chave** (arquivo gravado ausente ou vazio, mas existe a pasta `/etc/ybcentral/assinatura/` com qualquer arquivo dentro ou o marcador `/etc/ybcentral/assinatura-ativada`): para, não é primeira adoção;
-   3. **máquina sem chave nenhuma** (nada disso existe): não acontece da v1.2.0 em diante, porque o instalador grava a chave. O Admin para, não roda bloco de documento nenhum e não usa `--chave-assinatura` por conta própria; diz ao dono: "Esta instalação ainda não tem a chave de assinatura gravada. Fale com o suporte para fazer a primeira adoção antes de atualizar." A primeira adoção é feita no terminal pelo dono, com a aula ou o suporte, seguindo [ASSINATURA.md](ASSINATURA.md);
-   4. o fluxo de sempre (simulação, parecer, ok do dono com `--ok-do-dono`, e `--segundo-plano` quando parte do chat) é o descrito no resto deste documento;
-   5. se tudo bater, segue sem pedir ao dono que confira impressão digital. Com "PARE", falha de download, chave sumida numa máquina protegida ou o CLI recusando a tag, para, não instala e diz ao dono: "A assinatura não está batendo com a que está no site, verifique com o suporte antes de instalar." Nunca contorna, nem com `--sem-baixar`. Troca de chave por vazamento é caso do suporte.
+   chave da MPV gravada em `/etc/ybcentral/assinatura` (veja [ASSINATURA.md](ASSINATURA.md)). O Admin não confere chave em site nenhum e não usa `--chave-assinatura`: quem entrega a chave à máquina é o suporte da MPV, pelo terminal. Se o comando recusar por assinatura, o Admin para, não instala e diz ao dono: "A atualização pediu assinatura de versão. Fale com o suporte da MPV antes de instalar." Nunca contorna, nem com `--sem-baixar`.
 3. **Confere o disco**: precisa do tamanho do backup mais uns 6 GB para a imagem nova.
 4. **Backup datado** em `/var/backups/ybcentral/<AAAAMMDD-HHMMSS>/` (pasta 700, só root): `config.tar.gz`
    (`/etc/ybcentral`), `dados.tar.gz` (`/var/lib/ybcentral` inteiro), `admin.tar.gz` (`/opt/ybcentral/admin`),
@@ -231,13 +217,14 @@ versão certa.
 
 Se a atualização der errado de um jeito que deixaria o sistema quebrado, o comando **desfaz sozinho**, usando o
 mesmo caminho do `--voltar` (backup do estado de agora, clone no commit de antes, configuração e Admin do
-backup, instalador antigo, imagem, agentes, conferência). Ele volta sozinho **somente** em dois casos:
+backup, instalador antigo, imagem, agentes, conferência). Ele também volta quando um agente que respondia antes para de
+responder na versão nova, depois de esperar 3 minutos. Os outros dois casos:
 
 1. o `install.sh` da versão nova terminou com erro;
 2. a conferência de configuração reprovou: uma linha ou chave do `web.env`/`ybcentral.env` sumiu ou mudou, o registro de
    um agente mudou, token, cofre ou um `CLAUDE.md` personalizado do Admin foram alterados.
 
-Ele **não** volta sozinho quando um agente não sobe, não é recriado ou não responde. Esse caso é problema do
+Ele **não** volta sozinho quando o agente já não respondia antes ou quando o container dele trava. Esse caso é problema do
 container daquele agente (um defeito do podman que deixa o container preso em `stopping`, por exemplo), e voltar
 repetiria a mesma falha. O caminho certo é o capítulo "Atualização INCOMPLETA" abaixo: `ybcentral agente recriar
 <slug> --forcar`. O Admin também não é reiniciado nesse caso.

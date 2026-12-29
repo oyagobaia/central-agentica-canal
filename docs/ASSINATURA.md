@@ -43,214 +43,56 @@ projeto.
   extração separada. A conferência de que o clone está exatamente no commit assinado cobre a troca de arquivo,
   mas arquivo novo não rastreado dentro do clone não é examinado.
 
-## Primeira adoção (quem ainda não tem a chave)
+## A chave da MPV
+
+A chave que assina as versões da Central Agêntica MPV é da MPV. A parte pública vem em `seguranca/assinatura/allowed_signers`, e a
+impressão digital é `SHA256:4OcDift0d8xyO5Q2DUHMKBLyVZSBSx7mtuFvkjhd+X4`. A parte privada fica só no computador da MPV que publica as versões,
+protegida por senha, e nunca entra no repositório.
 
 ### Onde conferir a chave
 
-A fonte oficial da chave pública fora do GitHub é https://cpdf.ai/ybcentral/allowed_signers. A impressão digital esperada é
-`SHA256:P/OPSGe6eR7cbh6tn5BGzP6hyGcUGErdh4wuPKxhaTw`. Para baixar o arquivo e conferir, rode:
+Não há site para baixar a chave: quem instala e atualiza cada Central Agêntica MPV é a MPV, e a chave chega à máquina pelo
+terminal, a partir do computador que assina. Para conferir a chave gravada numa máquina, rode como root:
 
 ```bash
-SIGNATARIOS="$HOME/ybcentral-allowed_signers"; rm -f "$SIGNATARIOS"
-( set -o pipefail; d=$(mktemp -d) && trap 'rm -rf "$d"' EXIT &&
-  curl -q -fsS --proto '=https' --max-time 30 https://cpdf.ai/ybcentral/allowed_signers | head -c 4097 > "$d/site" &&
-  curl -q -fsS --proto '=https' --max-time 30 https://raw.githubusercontent.com/oyagobaia/ybcentral/main/seguranca/assinatura/allowed_signers | head -c 4097 > "$d/github" &&
-  cmp -s "$d/site" "$d/github" &&
-  echo "ba64b9054aa746f9213a5f750f8841a2226cc75713315adfb009c916d6890e18  $d/site" | sha256sum -c --quiet &&
-  awk '{print $3" "$4}' "$d/site" | ssh-keygen -lf - &&
-  install -m 600 -T "$d/site" "$SIGNATARIOS.novo" && mv -fT "$SIGNATARIOS.novo" "$SIGNATARIOS"
-) 2>/dev/null && echo "OK: chave conferida no cpdf.ai e no GitHub" || { rm -f "$SIGNATARIOS"; unset SIGNATARIOS; echo "PARE: a chave não confere, não instale"; false; }
+awk '{print $3" "$4}' /etc/ybcentral/assinatura/allowed_signers | ssh-keygen -lf -
 ```
 
-Só aparece "OK" se os dois downloads funcionarem, os arquivos forem iguais, o arquivo for idêntico ao oficial (hash SHA-256 `ba64b905...`) e a impressão digital for a oficial. O bloco confere o arquivo inteiro pelo hash e mostra a impressão digital. Com "PARE" ele termina com código de saída diferente de zero e não deixa o arquivo gravado.
-Com "PARE", não siga: procure o suporte da Central Agêntica MPV. A segunda fonte existe porque o
-cpdf.ai fica em outra infraestrutura: quem trocasse só o arquivo da chave no GitHub precisaria trocar também o
-site para enganar a conferência. Quem trocasse o bloco inteiro mudaria o endereço ou o hash, por isso confira o
-endereço e a impressão digital com os que a aula mostra. Os blocos abaixo usam o `$SIGNATARIOS` definido aqui.
+A impressão digital tem de ser a de cima. Se for diferente, não atualize e fale com o suporte da MPV.
 
-A v1.2.0 é a primeira versão assinada com a chave SSH Ed25519 oficial da Central Agêntica MPV.
-A impressão digital dessa chave é `SHA256:P/OPSGe6eR7cbh6tn5BGzP6hyGcUGErdh4wuPKxhaTw`.
+## Primeira adoção (máquina que ainda não tem a chave)
 
-O instalador da v1.2.0 guarda a chave da distribuição em `/etc/ybcentral/assinatura/allowed_signers` antes de ativar os serviços. A primeira atualização já confere as tags com essa chave. Reinstalações preservam a chave estabelecida. O instalador mostra a impressão digital na primeira gravação.
+- **Instalação nova:** o `install.sh` grava a chave que vem na distribuição em `/etc/ybcentral/assinatura/` e mostra a
+  impressão digital. A MPV confere na hora com a de cima.
+- **Instalação anterior à chave:** a MPV grava a chave antes de atualizar, copiando o arquivo do computador que
+  assina para o servidor (por exemplo para `/root/allowed_signers-mpv`) e, como root:
 
-Para uma instalação anterior sem chave gravada, a primeira atualização deve autenticar a versão com a
-chave oficial de https://cpdf.ai/ybcentral/allowed_signers antes de executar o novo instalador. A impressão digital mostrada pelo instalador
-serve para conferir qual chave ficou gravada. Use o procedimento da v1.1.0 abaixo ou, nos CLIs que
-já oferecem a opção, entregue o arquivo público ao comando de atualização.
+  ```bash
+  install -d -m 755 -o root -g root /etc/ybcentral/assinatura
+  install -m 644 -o root -g root /root/allowed_signers-mpv /etc/ybcentral/assinatura/allowed_signers
+  ```
 
-Quem já tem um CLI com suporte à conferência de assinatura e quer evitar esse momento baixa o arquivo `allowed_signers` de https://cpdf.ai/ybcentral/allowed_signers com o bloco de conferência acima, rodado como root (`sudo -i`), para o arquivo ficar em `/root/ybcentral-allowed_signers`, fora do alcance de outra conta, e roda no mesmo terminal as três chamadas, sempre com as duas opções (sem elas o comando volta ao modo sem conferência):
+  Daí em diante o `ybcentral atualizar` só aceita tag assinada com essa chave. Se o comando da máquina ainda não
+  conhece assinatura (versão anterior à 1.2.2), a MPV confere a tag no próprio computador antes de atualizar (é a
+  tag que ela acabou de publicar), e o instalador novo encontra a chave gravada e passa a exigir assinatura nas
+  próximas.
 
-```bash
-sudo ybcentral atualizar --exigir-assinatura --chave-assinatura "$SIGNATARIOS" --simular
-```
+## Publicar uma versão (MPV)
 
-Leia o relatório. Se ele for seguro, copie o commit da linha `DESTINO=` para a variável `destino` e só então rode
-o bloco abaixo, que só aplica se o parecer novo for gravado:
+Na pasta do projeto, no computador que assina, com a chave privada carregada no agente SSH (o Yago abre
+por 1 hora, com a senha da chave):
 
-```bash
-destino=COLE_AQUI_O_COMMIT_DA_LINHA_DESTINO
-[[ "$destino" =~ ^[0-9a-f]{40}$ ]] &&
-sudo ybcentral atualizar --exigir-assinatura --chave-assinatura "$SIGNATARIOS" --parecer segura --commit "$destino" --motivo "Tag SSH e relatório conferidos" &&
-sudo ybcentral atualizar --exigir-assinatura --chave-assinatura "$SIGNATARIOS" --ok-do-dono
-```
+1. `node marca/aplicar-marca.mjs` gera o produto.
+2. `node marca/distribuir.mjs "mensagem"` faz o commit, cria a tag assinada e confere a tag com esta chave pública
+   antes de terminar. O número da tag é a versão da base de código com o número do build: a 1.2.2, build 1, vira
+   `v1.2.201`; o build seguinte, `v1.2.202`; a 1.2.3 da base começa em `v1.2.301`.
+3. `git -C distribuicao/ybcentral push --follow-tags` e depois `git -C distribuicao/canal push`.
 
-Se alguma chamada falhar, não rode outra chamada sugerida pela mensagem (e nunca `--sem-baixar` neste procedimento): corrija a causa e recomece pela simulação, ou procure o suporte.
-
-Com `--exigir-assinatura` e sem chave, o comando recusa e não baixa nada.
-
-### Primeira atualização a partir da v1.1.0 publicada
-
-O CLI da v1.1.0 ainda não reconhece `--exigir-assinatura`. Quem está nessa versão faz a migração uma vez, no terminal do servidor como root, com a aula ou o
-suporte, conferindo a tag **antes de executar qualquer arquivo novo**. O Admin não faz essa migração pelo chat. Ela precisa do arquivo público oficial `allowed_signers`, baixado de https://cpdf.ai/ybcentral/allowed_signers e conferido com o bloco da seção “Onde conferir a chave”, fora do clone que vai atualizar. Confira a impressão digital `SHA256:P/OPSGe6eR7cbh6tn5BGzP6hyGcUGErdh4wuPKxhaTw`. Se o clone pertence à pessoa que usou `sudo` para instalar, veja também a subseção “Clone pertencente ao usuário de sudo”. O procedimento abaixo se aplica a uma instalação sem mudanças
-locais no código. Se o clone instalado tiver personalizações, identifique-as no backup
-e combine a preservação delas com o suporte antes de avançar.
-
-No terminal administrativo do servidor, use o `SIGNATARIOS` do bloco de conferência (caminho absoluto desse arquivo
-de confiança). Use o arquivo de confiança em uma pasta privada de root e o clone já registrado na instalação, que deve estar sob controle exclusivo do administrador. O CLI da v1.1.0 confere esse caminho na restauração e na atualização.
-
-```bash
-set -euo pipefail
-: "${SIGNATARIOS:?informe o arquivo oficial de confiança}"
-[[ "$SIGNATARIOS" = /* && -s "$SIGNATARIOS" ]]
-oficial=https://github.com/oyagobaia/ybcentral.git
-ybcentral backup
-clone=$(sed -n 's/^YBCENTRAL_REPO=//p' /etc/ybcentral/ybcentral.env)
-[[ "$clone" = /* && -d "$clone/.git" ]]
-# O caminho registrado precisa ser canônico e o administrador deve controlar os diretórios.
-python3 - "$clone" <<'PYTHON'
-import os, stat, sys
-from pathlib import Path
-p = Path(sys.argv[1])
-if os.geteuid() != 0 or p != p.resolve(strict=True):
-    sys.exit("Use o terminal de root e confira o caminho do clone.")
-for diretorio in (p, *p.parents):
-    st = diretorio.stat()
-    if st.st_uid != 0 or st.st_mode & 0o022:
-        sys.exit("Confira o dono e a permissão dos diretórios antes de continuar.")
-# O Git antigo só é consultado depois de conferir os metadados que ele pode carregar.
-def falha_leitura(erro):
-    raise erro
-for pasta, dirs, arquivos in os.walk(p / ".git", onerror=falha_leitura):
-    for item in [Path(pasta), *(Path(pasta) / n for n in dirs + arquivos)]:
-        st = item.lstat()
-        if st.st_uid != 0 or st.st_mode & 0o022 or not (stat.S_ISDIR(st.st_mode) or stat.S_ISREG(st.st_mode)):
-            sys.exit("O repositório contém metadados fora do controle de root. Conserve o clone e examine-o antes da migração.")
-PYTHON
-origem=$(git -C "$clone" remote get-url origin)
-origem=${origem%/}
-test "${origem%.git}" = "${oficial%.git}"
-test "$(git -C "$clone" symbolic-ref --short HEAD)" = main
-estado=$(git -C "$clone" -c core.hooksPath=/dev/null -c core.fsmonitor=false status --porcelain --untracked-files=all --ignored)
-test -z "$estado"
-ocultos=$(git -C "$clone" ls-files -v | sed -n '/^[a-zS] /p')
-test -z "$ocultos"
-anterior=$(git -C "$clone" rev-parse HEAD)
-reserva=$(mktemp -d -- "$(dirname "$clone")/.ybcentral-migracao.XXXXXXXX")
-git -c core.hooksPath=/dev/null clone --no-checkout "$oficial" "$reserva/clone"
-cd "$reserva/clone"
-git -c core.hooksPath=/dev/null fetch --no-tags "$oficial" refs/tags/v1.2.0
-obj=$(git rev-parse --verify FETCH_HEAD)
-test "$(git cat-file -t "$obj")" = tag
-test "$(git cat-file tag "$obj" | sed -n '1,/^$/{s/^tag //p;}')" = v1.2.0
-git -c gpg.format=ssh -c gpg.ssh.program=/usr/bin/ssh-keygen -c gpg.program=/bin/false -c gpg.x509.program=/bin/false -c gpg.ssh.allowedSignersFile="$SIGNATARIOS" verify-tag "$obj"
-destino=$(git rev-parse "$obj^{commit}")
-test "$(git show "$destino:VERSION")" = 1.2.0
-git show "$destino:seguranca/assinatura/allowed_signers" | cmp - "$SIGNATARIOS"
-git merge-base --is-ancestor "$anterior" "$destino"
-git -c core.hooksPath=/dev/null checkout -B main "$destino"
-git branch --set-upstream-to=origin/main main
-chmod 700 "$reserva/clone"
-cd /
-# Troca atômica no Linux: a árvore conferida passa ao caminho registrado e a antiga fica na reserva.
-python3 - "$clone" "$reserva/clone" <<'PYTHON'
-import ctypes, os, sys
-libc = ctypes.CDLL(None, use_errno=True)
-if libc.renameat2(-100, os.fsencode(sys.argv[1]), -100, os.fsencode(sys.argv[2]), 2):
-    erro = ctypes.get_errno()
-    raise OSError(erro, os.strerror(erro))
-PYTHON
-printf 'Clone anterior preservado em %s\n' "$reserva/clone"
-cd "$clone"
-test "$(git rev-parse HEAD)" = "$destino"
-ybcentral atualizar --repo "$clone" --sem-baixar --simular
-```
-
-Confira se a linha `DESTINO=` da simulação coincide com `$destino` e leia o relatório. Só siga se ele
-for seguro. No mesmo terminal:
-
-```bash
-test "$(git rev-parse HEAD)" = "$destino"
-estado=$(git status --porcelain --untracked-files=all --ignored)
-test -z "$estado"
-ybcentral atualizar --repo "$clone" --sem-baixar --parecer segura --commit "$destino" --motivo "Tag SSH e relatório conferidos"
-# No terminal administrativo, aguarde o comando terminar.
-ybcentral atualizar --repo "$clone" --sem-baixar --ok-do-dono
-```
-
-Aqui a opção `--sem-baixar` mantém o commit que acabou de ser autenticado. O novo instalador grava a chave
-na área protegida. As próximas atualizações usam o fluxo normal pelo Admin.
-
-#### Clone pertencente ao usuário de sudo
-
-A v1.1.0 permitia clonar como usuário comum e executar o instalador com `sudo`. Nesse caso, conserve
-o clone original no lugar. Peça à pessoa que confira, **na conta dela**, a branch, o status e possíveis
-personalizações. Se houver trabalho local a incorporar, resolva a migração dessas mudanças antes de prosseguir.
-
-No terminal de root, faça o backup nativo e guarde o caminho do clone original junto com o recibo.
-Baixe a chave de https://cpdf.ai/ybcentral/allowed_signers e confira-a com o bloco da seção “Onde conferir a chave”, que define `$SIGNATARIOS`. Os comandos abaixo preparam um clone privado
-em uma pasta nova. A conferência usa apenas o Git do sistema e os dados gravados pela Central Agêntica MPV.
-
-```bash
-set -euo pipefail
-: "${SIGNATARIOS:?informe o arquivo oficial de confiança}"
-[[ "$SIGNATARIOS" = /* && -s "$SIGNATARIOS" ]]
-ybcentral backup
-instalado=$(sed -n 's/^YBCENTRAL_COMMIT=//p' /etc/ybcentral/ybcentral.env)
-[[ "$instalado" =~ ^[0-9a-f]{40}$ ]]
-clone=$(mktemp -d /root/ybcentral-release.XXXXXXXX)
-git -c core.hooksPath=/dev/null clone --no-checkout https://github.com/oyagobaia/ybcentral.git "$clone"
-cd "$clone"
-obj=$(git rev-parse --verify refs/tags/v1.2.0)
-test "$(git cat-file -t "$obj")" = tag
-test "$(git cat-file tag "$obj" | sed -n '1,/^$/{s/^tag //p;}')" = v1.2.0
-git -c gpg.format=ssh -c gpg.ssh.program=/usr/bin/ssh-keygen -c gpg.program=/bin/false -c gpg.x509.program=/bin/false -c gpg.ssh.allowedSignersFile="$SIGNATARIOS" verify-tag "$obj"
-destino=$(git rev-parse "$obj^{commit}")
-test "$(git show "$destino:VERSION")" = 1.2.0
-git show "$destino:seguranca/assinatura/allowed_signers" | cmp - "$SIGNATARIOS"
-git merge-base --is-ancestor "$instalado" "$destino"
-git -c core.hooksPath=/dev/null checkout -B main "$destino"
-git branch --set-upstream-to=origin/main main
-printf 'Nova linha de configuração: YBCENTRAL_REPO=%s\n' "$clone"
-```
-
-Em `sudoedit /etc/ybcentral/ybcentral.env`, substitua **somente** a linha `YBCENTRAL_REPO=` pela linha exibida.
-A conferência final da v1.1.0 exige que esse caminho já esteja registrado quando a atualização começar.
-Use `grep -Fx -- "YBCENTRAL_REPO=$clone" /etc/ybcentral/ybcentral.env` para conferir, execute
-`ybcentral atualizar --repo "$clone" --sem-baixar --simular` e siga os passos de parecer, aplicação e
-conferência acima. A Central Agêntica MPV passa a usar o clone protegido para as próximas atualizações e para voltar
-aos commits do histórico. O backup inicial conserva a configuração anterior.
-
-## Passo a passo de quem mantém o projeto (uma vez)
-
-Os comandos rodam no computador de quem assina; a chave **privada** nunca sai de lá e nunca vai para o repositório.
-
-1. Gerar a chave de assinatura (use uma senha forte):
-   `ssh-keygen -t ed25519 -C "Central Agêntica MPV releases" -f ~/.ssh/ybcentral_assinatura`
-2. Criar o arquivo de chaves do repositório, com a parte pública:
-   `mkdir -p seguranca/assinatura && printf 'releases namespaces="git" %s\n' "$(cut -d' ' -f1,2 ~/.ssh/ybcentral_assinatura.pub)" > seguranca/assinatura/allowed_signers`
-   e subir por PR como qualquer mudança.
-3. Guardar a impressão digital (`ssh-keygen -lf ~/.ssh/ybcentral_assinatura.pub`) e publicá-la **fora do repositório**,
-   junto com o arquivo `allowed_signers`, em https://cpdf.ai/ybcentral/allowed_signers (repositório cpdf-platform, arquivo
-   `apps/web/public/ybcentral/allowed_signers`), para a primeira adoção poder ser conferida. A troca de chave também atualiza, nos blocos de conferência (README.md, INSTALL.md e este documento) e na mensagem de primeira adoção do `lib/assinatura.sh`, o hash SHA-256 do arquivo e a impressão digital escritos neles.
-4. Para cada versão, use o [roteiro de release](RELEASE.md). Ele assina a tag no commit de merge aprovado, confere a assinatura com o arquivo público de confiança e publica a versão. A configuração de assinatura vale apenas para o comando.
-5. Opcional: adicionar a chave pública em *Settings > SSH and GPG keys > New SSH key > Signing Key* no GitHub, para
-   a tag aparecer como "Verified" na página de releases.
-
-A primeira versão com a chave (e o código que confere) deve ser a versão que o arquivo `allowed_signers` acompanha:
-quem atualiza para ela cai na primeira adoção acima; as seguintes já são conferidas.
+Uma tag publicada nunca é trocada nem apagada: os clientes recusam tag que mudou.
 
 ## Perda ou vazamento da chave privada
 
-Gere uma chave nova, publique-a também em https://cpdf.ai/ybcentral/allowed_signers (repositório cpdf-platform, arquivo `apps/web/public/ybcentral/allowed_signers`) no mesmo dia da versão, e publique uma versão que a acrescente ao `allowed_signers`, **assinada pela chave antiga**
-(se ela ainda for confiável). Se a chave antiga vazou, as instalações precisam receber o arquivo novo por fora do GitHub
-(`--chave-assinatura`), porque ninguém consegue distinguir a assinatura de quem a roubou.
+Gere uma chave nova, troque `marca/assinatura/allowed_signers` no projeto e grave a chave nova em cada cliente pelo
+terminal, como na instalação anterior à chave (a MPV tem acesso root a todos). Só depois publique a primeira versão
+assinada com ela. Vazamento é incidente: quem tem a chave antiga consegue assinar código que roda como root nos
+clientes, então a troca é no mesmo dia, antes de qualquer outra publicação.

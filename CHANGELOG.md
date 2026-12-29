@@ -9,6 +9,30 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+**Backup fora do servidor, na sua conta.** Até aqui a cópia de segurança ficava no próprio servidor: se ele se perdesse, ela ia
+junto. Agora a Central pode mandar uma cópia por dia para uma conta sua, no Backblaze B2 ou na Hetzner. A cópia sai cifrada
+com uma senha que é só sua, e o painel só mostra "ligado" depois de baixar tudo numa pasta limpa e conferir arquivo por arquivo.
+
+### Como atualizar (backup fora do servidor)
+
+O `ybcentral atualizar` já traz o comando, mas ele vem desligado, porque a conta do destino é sua e quem paga é você. Para ligar,
+marque com o suporte do MPV: vocês seguem juntos o passo a passo de `extensoes/backup-fora/BACKUP-FORA.md`, uma vez só. Até aparecer PROVADO, continue com
+o `ybcentral backup`. Enquanto isso, o Diagnóstico mostra o item "Backup fora do servidor" como não medido.
+
+**Lembrete toca na hora de Brasília.** Em servidor com o relógio em UTC, o lembrete das 9h tocava às 6h, porque o painel usava o fuso do servidor. Agora o painel usa o fuso de Brasília, o mesmo dos agentes, em instalação nova e na atualização.
+
+### Como atualizar (fuso dos lembretes)
+
+Rode `sudo ybcentral atualizar` e abra a lista de lembretes. Lembrete que já existia guarda a próxima hora calculada no fuso antigo: o de repetição ainda toca uma vez na hora errada e depois se acerta, e o de uma vez só não se acerta. Para corrigir na hora, toque em Pausar e depois em Retomar em cada lembrete.
+
+**A Central se atualiza sozinha, de madrugada.** A versão nova entra a partir das 3h, só se for assinada e liberada pelo MPV. Antes ela
+faz um backup, espera os agentes terminarem, e volta para a versão de antes se algo der errado. Quer antes? **Instalar agora**, na
+faixa. Não é uma boa noite? **Adiar**. A tela também se renova sozinha depois da atualização, sem apagar o que você está escrevendo.
+
+**Modelo novo do Claude entra sozinho.** Quando sai um Opus, Sonnet ou Haiku mais novo, o agente testa na sua conta e passa a
+usar de madrugada, com a conversa parada, sem perder o assunto. Se o seu plano não tiver o modelo, ele continua no atual. Quem
+paga pela API não muda sozinho.
+
 **O Pulso pode falar só quando há problema.** O resumo das 13h, 19h e 23h58 chega mesmo quando está tudo certo. Para receber só quando algo falhar, mande ao agente: "grave so-problema no arquivo .ybcentral/pulso-modo da sua pasta". A escolha continua valendo depois de cada atualização. Para voltar ao resumo de sempre, peça para ele gravar `sempre` no mesmo arquivo.
 
 **Sala: uma mensagem, vários agentes.** No menu, o item **Sala** abre uma conversa com 2 a 4 agentes. Você escreve uma vez,

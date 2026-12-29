@@ -102,6 +102,10 @@ backup, reinstala, reconstrói a imagem e recria os agentes. Ele não restaura a
 
 ## Copiar o backup para fora do servidor
 
+Há um jeito automático: `sudo ybcentral backup-fora configurar` manda uma cópia cifrada toda madrugada para uma conta sua
+(Backblaze B2 ou Hetzner Storage Box) e prova que ela volta. Ele chega desligado, e você liga junto com o suporte do MPV. O passo a passo está em
+`extensoes/backup-fora/BACKUP-FORA.md`. O jeito manual vem a seguir.
+
 Um backup que mora só na VPS some junto com ela. Copie de vez em quando para outro lugar. Ele guarda chaves e
 o hash da senha, então só por canal seguro (SSH) e para um lugar que só o dono acessa.
 

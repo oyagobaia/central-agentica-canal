@@ -2,8 +2,9 @@
 
 Quando o repositório oficial da Central Agêntica MPV ganha uma versão nova, o servidor percebe sozinho
 (uma consulta de leitura ao GitHub a cada 6 horas) e o painel mostra uma faixa discreta:
-"Nova versão da Central Agêntica MPV disponível". Nada é baixado nem instalado sem o ok do dono: a
-atualização continua sendo `sudo ybcentral atualizar`.
+"Nova versão da Central Agêntica MPV disponível". Com a atualização automática
+ligada, a versão assinada e já liberada pelo MPV entra a partir das 3h (`extensoes/atualizacao-automatica`).
+Desligada, nada é instalado sem o ok do dono: `sudo ybcentral atualizar`.
 
 Estas rotas são **só do dono, pelo painel** (sessão do navegador). Agente em container não
 as acessa: pela caixa do agente elas respondem 403. Quem cuida da checagem, do desligamento e
@@ -49,6 +50,13 @@ O dono toca "Agora não". Corpo: `{"commit": "<publicado.commit>"}`.
 - `200` `{"ok": true, "dispensado": "<commit>"}`: a faixa some até sair uma versão mais nova.
 - `400`: o commit não tem 40 caracteres hexadecimais.
 - `409`: esse não é o commit publicado agora (saiu outra versão, ou não há aviso).
+
+## A automática: adiar e instalar agora
+
+O `GET /api/v1/atualizacao` traz também `automatica`: se está ligada, até quando foi adiada e como terminou a última rodada.
+
+- `POST /api/v1/atualizacao/adiar`: pula a próxima madrugada.
+- `POST /api/v1/atualizacao/instalar-agora`, com `{"commit": "<publicado.commit>"}`: instala assim que os agentes terminarem o que estão fazendo.
 
 ## GET /api/v1/atualizacao/docs.md
 

@@ -4,7 +4,8 @@ Quando o repositório oficial ganha uma versão nova (um PR mergeado na `main`),
 percebe sozinha e avisa o dono: uma faixa discreta no painel ("Nova versão disponível") com o resumo
 do que mudou, e um recado ao Admin, que conta ao dono no chat e pergunta se ele quer instalar.
 
-**Nada é baixado nem instalado sem o ok do dono.** O aviso só informa. Quem atualiza continua sendo o
+**O aviso só informa: ele não baixa nem instala nada.** Com a atualização automática ligada, quem instala é o relógio das 3h
+(`extensoes/atualizacao-automatica`), e só versão assinada e liberada. À mão, nada é instalado sem o ok do dono. Quem atualiza continua sendo o
 `sudo ybcentral atualizar` ([ATUALIZAR.md](ATUALIZAR.md)), e o Admin só o roda depois de um sim explícito.
 
 **Por que é uma checagem periódica e não um webhook:** a instalação do cliente não precisa abrir porta nem ser

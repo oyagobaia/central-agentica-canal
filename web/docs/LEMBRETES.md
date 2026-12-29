@@ -25,7 +25,7 @@ Três palavras:
   Feito;
 - **envio**: um aviso por todos os caminhos. O 1º sai na hora; os outros a cada intervalo.
 
-O fuso é o do Web (`YBCENTRAL_WEB_TZ`, ou o do servidor). Toda hora que entra e sai está nele, e
+O fuso é o do Web (`YBCENTRAL_WEB_TZ`; o instalador grava `America/Sao_Paulo`, e o `web.env` muda). Toda hora que entra e sai está nele, e
 a resposta da API traz o fuso em `agendador.fuso`.
 
 ## O lembrete

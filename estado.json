@@ -3,8 +3,8 @@
   "produto": "Central Agêntica MPV",
   "_leia": "Canal público da Central Agêntica MPV: lista dos commits publicados do produto, lida pelo aviso de atualização de cada instalação. Não tem código.",
   "ultimo": {
-    "sha": "e1a004b89e7577e00302d2a36509f96ec5c78214",
-    "data": "2026-12-27T16:52:47-03:00",
+    "sha": "32b0ef15718c91e9fd09347ddf6917fabbbb0da5",
+    "data": "2026-12-29T13:27:21-03:00",
     "versao": "1.2.2"
   },
   "commits": [
@@ -187,6 +187,16 @@
       "sha": "e1a004b89e7577e00302d2a36509f96ec5c78214",
       "data": "2026-12-27T16:52:47-03:00",
       "mensagem": "Testes do GitHub: rodam no envio ao main, e não nos pedidos do Dependabot"
+    },
+    {
+      "sha": "55b3085a1dc5e66f473e96f57222771910e0f82c",
+      "data": "2026-12-29T13:19:14-03:00",
+      "mensagem": "Central Agêntica MPV: atualização automática assinada às 3h, backup fora do servidor (desligado), modelo novo do Claude, lembretes no fuso de Brasília"
+    },
+    {
+      "sha": "32b0ef15718c91e9fd09347ddf6917fabbbb0da5",
+      "data": "2026-12-29T13:27:21-03:00",
+      "mensagem": "Central Agêntica MPV: manual sem link para o guia interno do backup, valores de teste em outra forma"
     }
   ]
 }
